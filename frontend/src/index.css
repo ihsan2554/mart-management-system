@@ -1,0 +1,459 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap");
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+   1. TOKEN WARNA & FONT
+   Palet "Teal Samudra":
+     - Warna utama   : teal (segar, tenang, cocok untuk retail/mart)
+     - Netral        : abu kehijauan (selaras dengan teal, tidak "dingin")
+     - Aksen hangat  : amber/pasir (dipakai hemat, hanya sentuhan di hero)
+     - Status        : hijau / amber / merah (tetap, supaya makna tidak berubah)
+   ===================================================================== */
+:root {
+  /* variabel lama (tetap dipertahankan) */
+  --color-primary: #0F766E;   /* deep teal */
+  --color-secondary: #115E59; /* darker teal */
+  --color-accent: #B45309;    /* warm amber, used sparingly */
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-bg: #F1F6F5;
+  --color-dark: #0F1F1D;
+
+  /* font */
+  --font-ui: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* permukaan & teks — mode terang */
+  --bg: #F1F6F5;
+  --glow-1: rgba(20, 150, 135, 0.11);
+  --glow-2: rgba(20, 150, 135, 0.07);
+  --surface: #FFFFFF;
+  --surface-2: #F6FAF9;
+  --surface-3: #E8F1EF;
+  --glass-strong: rgba(255, 255, 255, 0.9);
+  --border: #DCE8E5;
+  --border-strong: #C3D5D1;
+  --ink: #12211F;
+  --sub: #3F5451;
+  --mute: #5F7370;
+
+  --primary: #0F766E;
+  --primary-strong: #115E59;
+  --primary-bright: #1AA394;
+  --primary-soft: rgba(15, 118, 110, 0.12);
+
+  --chart-grid: rgba(63, 84, 81, 0.14);
+  --row-hover: rgba(15, 118, 110, 0.05);
+
+  --elev-1: 0 1px 2px rgba(10, 40, 38, 0.05), 0 2px 8px -2px rgba(10, 40, 38, 0.06);
+  --elev-2: 0 12px 32px -12px rgba(10, 40, 38, 0.22), 0 2px 6px rgba(10, 40, 38, 0.05);
+
+  /* sidebar */
+  --sb-bg: #0F2B29;
+  --sb-border: rgba(255, 255, 255, 0.08);
+  --sb-text: #CFE3E0;
+  --sb-text-strong: #FFFFFF;
+  --sb-label: #8FB3AE;
+  --sb-hover: rgba(255, 255, 255, 0.07);
+  --sb-active: #0E8074;
+
+  /* hero dashboard */
+  --hero-from: #0B3F3B;
+  --hero-to: #0F766E;
+  --hero-chip-bg: #CFF3EC;   /* tombol & penanda di atas hero / sidebar */
+  --hero-chip-fg: #0B3F3B;
+  --hero-chip-hover: #E2F9F4;
+
+  /* warna grafik (donut kategori) — urutan dibuat agar irisan bersebelahan berbeda jelas */
+  --chart-1: #0F766E;
+  --chart-2: #E0A030;
+  --chart-3: #3E7CB1;
+  --chart-4: #7CC6B8;
+  --chart-5: #D97757;
+  --chart-6: #5C6BC0;
+  --chart-7: #A5C86B;
+  --chart-8: #2C9CB5;
+  --chart-9: #C9A66B;
+  --chart-10: #94A9A6;
+
+  /* badge status */
+  --ok-bg: #DCF5EA;   --ok-fg: #047857;
+  --warn-bg: #FDF0C9; --warn-fg: #B45309;
+  --bad-bg: #FDE4E4;  --bad-fg: #B91C1C;
+  --idle-bg: #E7EFED; --idle-fg: #4F6360;
+}
+
+/* mode gelap */
+.dark {
+  color-scheme: dark;
+
+  --bg: #0B1211;
+  --glow-1: rgba(45, 212, 191, 0.07);
+  --glow-2: rgba(45, 212, 191, 0.04);
+  --surface: #121E1D;
+  --surface-2: #182827;
+  --surface-3: #213433;
+  --glass-strong: rgba(18, 30, 29, 0.86);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --ink: #E4EFED;
+  --sub: #B3C6C3;
+  --mute: #8CA3A0;
+
+  --primary: #52D6C4;
+  --primary-strong: #2DB8A6;
+  --primary-bright: #7FE5D6;
+  --primary-soft: rgba(82, 214, 196, 0.14);
+
+  --chart-grid: rgba(255, 255, 255, 0.07);
+  --row-hover: rgba(82, 214, 196, 0.06);
+
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+  --elev-2: 0 16px 40px -12px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.3);
+
+  --sb-bg: #0F1918;
+  --sb-border: rgba(255, 255, 255, 0.07);
+  --sb-label: #7F9E99;
+
+  --hero-from: #0D2B29;
+  --hero-to: #17554E;
+
+  /* warna grafik — versi lebih terang agar tetap jelas di latar gelap */
+  --chart-1: #52D6C4;
+  --chart-2: #F0B84A;
+  --chart-3: #6FA8DC;
+  --chart-4: #2F9E92;
+  --chart-5: #F08A68;
+  --chart-6: #8C9BEA;
+  --chart-7: #B9D87F;
+  --chart-8: #4CBBD6;
+  --chart-9: #D8BC85;
+  --chart-10: #A7BAB7;
+
+  --ok-bg: rgba(52, 211, 153, 0.14);    --ok-fg: #6EE7B7;
+  --warn-bg: rgba(251, 191, 36, 0.14);  --warn-fg: #FCD34D;
+  --bad-bg: rgba(248, 113, 113, 0.14);  --bad-fg: #FCA5A5;
+  --idle-bg: rgba(255, 255, 255, 0.08); --idle-fg: #B3C6C3;
+}
+
+/* =====================================================================
+   2. DASAR
+   ===================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  margin: 0;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(900px 520px at 6% -8%, var(--glow-1), transparent 62%),
+    radial-gradient(760px 520px at 104% 108%, var(--glow-2), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Tailwind v4 tidak lagi memberi cursor pointer pada tombol */
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Card: solid, border tipis (nama class tetap .glass supaya halaman lain ikut berubah) */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--elev-1);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Sidebar (dipertahankan untuk kompatibilitas) */
+.glass-dark {
+  background: var(--sb-bg);
+}
+
+/* =====================================================================
+   3. OVERRIDE MODE GELAP UNTUK HALAMAN LAIN (tidak diubah)
+   Dark mode text + input overrides so pages don't need per-file dark: classes
+   ===================================================================== */
+.dark .text-slate-800 { color: #F1F5F9 !important; }
+.dark .text-slate-700 { color: #E2E8F0 !important; }
+.dark .text-slate-600 { color: #CBD5E1 !important; }
+.dark .text-slate-500 { color: #94A3B8 !important; }
+.dark .text-slate-400 { color: #64748B !important; }
+.dark .bg-white\/70,
+.dark .bg-white\/60,
+.dark .bg-white\/50 {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+.dark .border-slate-200,
+.dark .border-slate-200\/70,
+.dark .border-slate-200\/60 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.dark input, .dark select, .dark textarea {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #E4EFED;
+}
+.dark input::placeholder, .dark textarea::placeholder {
+  color: #64748B;
+}
+.dark table thead tr {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.dark tbody tr {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+.dark .hover\:bg-white\/50:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+.dark .hover\:bg-slate-100:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* =====================================================================
+   4. KOMPONEN BARU
+   Ditaruh di @layer components supaya utility Tailwind (lg:hidden, gap-1,
+   w-full, dst.) tetap bisa menimpanya.
+   ===================================================================== */
+@layer components {
+  .app-shell { font-family: var(--font-ui); color: var(--ink); }
+  .font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+  .text-ink { color: var(--ink); }
+  .text-sub { color: var(--sub); }
+  .text-mute { color: var(--mute); }
+
+  /* ----- Sidebar ----- */
+  .sidebar-surface {
+    background: var(--sb-bg);
+    border: 1px solid var(--sb-border);
+    color: var(--sb-text-strong);
+    box-shadow: 0 24px 48px -24px rgba(4, 25, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .brand-mark {
+    background: var(--hero-chip-bg);
+    box-shadow: 0 8px 20px -6px rgba(207, 243, 236, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    color: var(--hero-chip-fg);
+  }
+  .nav-label {
+    margin: 1.1rem 0 0.4rem;
+    padding: 0 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sb-label);
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--sb-text);
+    transition: background-color 0.18s, color 0.18s, box-shadow 0.18s;
+  }
+  .nav-item:hover { background: var(--sb-hover); color: var(--sb-text-strong); }
+  .nav-item.is-active {
+    background: var(--sb-active);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 10px 20px -10px rgba(2, 30, 27, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  .nav-item-danger { color: #FCA5A5; }
+  .nav-item-danger:hover { background: rgba(239, 68, 68, 0.14); color: #FECACA; }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.16) transparent; }
+
+  /* ----- Navbar ----- */
+  .topbar {
+    background: var(--glass-strong);
+    border: 1px solid var(--border);
+    box-shadow: var(--elev-1);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+  .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.8rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--sub);
+    transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+  }
+  .icon-btn:hover { background: var(--surface-2); color: var(--ink); border-color: var(--border-strong); }
+  .count-badge { box-shadow: 0 0 0 2px var(--surface); }
+  .avatar {
+    background: var(--sb-active);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  /* ----- Hero dashboard ----- */
+  .hero-card {
+    background:
+      radial-gradient(circle at 92% 0%, rgba(110, 231, 210, 0.20), transparent 42%),
+      radial-gradient(circle at 0% 110%, rgba(245, 190, 90, 0.14), transparent 42%),
+      linear-gradient(125deg, var(--hero-from), var(--hero-to));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 48px -24px rgba(5, 45, 42, 0.45);
+  }
+  .hero-stat {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  /* ----- Warna nada (tone) ----- */
+  .tone-primary { --tone: var(--primary); }
+  .tone-success { --tone: #059669; }
+  .tone-warning { --tone: #D97706; }
+  .tone-danger  { --tone: #DC2626; }
+  .tone-neutral { --tone: #475569; }
+
+  .tone-chip {
+    background: color-mix(in srgb, var(--tone) 13%, transparent);
+    color: var(--tone);
+  }
+  .tone-text { color: var(--tone); }
+  .dark .tone-chip {
+    background: color-mix(in srgb, var(--tone) 22%, transparent);
+    color: color-mix(in srgb, var(--tone) 68%, white);
+  }
+  .dark .tone-text { color: color-mix(in srgb, var(--tone) 68%, white); }
+
+  /* ----- Baris tautan, tile status, empty state ----- */
+  .row-link {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    transition: background-color 0.18s, border-color 0.18s;
+  }
+  .row-link:hover { background: var(--surface-3); border-color: var(--border-strong); }
+
+  .status-tile {
+    background: color-mix(in srgb, var(--tone) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+  }
+  .empty-state {
+    border: 1px dashed var(--border-strong);
+    background: var(--surface-2);
+    color: var(--mute);
+  }
+
+  /* ----- Produk terlaris ----- */
+  .rank {
+    width: 1.5rem;
+    height: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    background: var(--surface-3);
+    color: var(--mute);
+  }
+  .rank-top { background: var(--hero-chip-bg); color: var(--hero-chip-fg); }
+  .dark .rank-top { color: var(--hero-chip-fg); }
+  .progress-track { background: var(--surface-3); }
+  .progress-bar { background: linear-gradient(90deg, var(--primary-strong), var(--primary-bright)); }
+
+  /* ----- Tabel & badge ----- */
+  .table-head { background: var(--surface-2); color: var(--mute); border-bottom: 1px solid var(--border); }
+  .data-table { border-collapse: collapse; }
+  .data-table tbody tr:not(:last-child) { border-bottom: 1px solid var(--border); }
+  .data-table tbody tr { transition: background-color 0.15s; }
+  .data-table tbody tr:hover { background: var(--row-hover); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--b-bg, var(--idle-bg));
+    color: var(--b-fg, var(--idle-fg));
+  }
+  .badge::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+  .badge-nodot::before { display: none; }
+  .badge-success { --b-bg: var(--ok-bg);   --b-fg: var(--ok-fg); }
+  .badge-warning { --b-bg: var(--warn-bg); --b-fg: var(--warn-fg); }
+  .badge-danger  { --b-bg: var(--bad-bg);  --b-fg: var(--bad-fg); }
+  .badge-idle    { --b-bg: var(--idle-bg); --b-fg: var(--idle-fg); }
+
+  /* ----- Loader ----- */
+  .loader-track { border: 3px solid var(--primary-soft); }
+  .loader-arc { border: 3px solid transparent; border-top-color: var(--primary); }
+}
+
+/* =====================================================================
+   5. TEMA TEAL
+   Semua class teal-* di halaman mana pun mengikuti skala teal Samudra ini.
+   ===================================================================== */
+@theme {
+  --color-teal-50: #F0FAF8;
+  --color-teal-100: #D9F4F0;
+  --color-teal-200: #B5EBE3;
+  --color-teal-300: #7FD8CB;
+  --color-teal-400: #4FC1B2;
+  --color-teal-500: #1FA392;
+  --color-teal-600: #0E8074;
+  --color-teal-700: #0F766E;
+  --color-teal-800: #115E59;
+  --color-teal-900: #0B3F3B;
+  --color-teal-950: #062624;
+}
+
+/* Tombol Open POS (di luar @layer supaya menang atas utility) */
+.hero-card a[class] { background: var(--hero-chip-bg); color: var(--hero-chip-fg); }
+.hero-card a[class]:hover { background: var(--hero-chip-hover); }
