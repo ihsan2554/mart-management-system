@@ -41,7 +41,7 @@ Retail management web app for supermarkets and small marts. It handles cashier c
 
 1. Copy the `backend` folder into `xampp/htdocs/` and rename it to `mart_api`. Then create the folder `mart_api/uploads/products/` for product images.
 2. Start **Apache** and **MySQL** in XAMPP.
-3. In phpMyAdmin, import `database/database.sql`. It recreates the `mart_management` database with sample data, so existing data will be reset.
+3. In phpMyAdmin, import `database/mart_management.sql`. It recreates the `mart_management` database with sample data, so existing data will be reset.
 4. Check the credentials in `backend/config/database.php` (default: `root`, empty password).
 
 ### Frontend
@@ -79,7 +79,7 @@ Mart-Management-System/
 │   ├── middleware/        auth.php
 │   └── utils/             response.php, generate_hash.php
 ├── database/
-│   └── database.sql       schema + sample data
+│   └── mart_management.sql   schema + sample data
 └── API_DOCUMENTATION.md   endpoint list
 ```
 
@@ -112,3 +112,14 @@ See [API_DOCUMENTATION.md](API_DOCUMENTATION.md) for all endpoints.
 - **Reports**
 
 ![Reports](frontend/public/k6.png)
+
+---
+
+## Author
+
+**Ihsan Maulana**
+GitHub: [@ihsan2554](https://github.com/ihsan2554)
+
+## License
+
+This project is for learning and portfolio purposes.
